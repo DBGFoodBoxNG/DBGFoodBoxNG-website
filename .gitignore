@@ -37,3 +37,4 @@ yarn-error.log*
 # Lighthouse CI reports
 /.lhci/
 /.lighthouseci/
+/lhci-report/

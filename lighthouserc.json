@@ -30,7 +30,7 @@
     },
     "upload": {
       "target": "filesystem",
-      "outputDir": ".lhci"
+      "outputDir": "lhci-report"
     }
   }
 }
