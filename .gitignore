@@ -33,3 +33,7 @@ yarn-error.log*
 
 # Local database (SQLite: users, sessions, orders, messages)
 /.data/
+
+# Lighthouse CI reports
+/.lhci/
+/.lighthouseci/

@@ -19,6 +19,8 @@ The brand promise: **Goodness in every slice.** Small-batch banana bread, baked 
 | Payments | Paystack (real integration) and pay-on-delivery |
 
 Node **22.5 or newer** is required, because the app uses the built-in `node:sqlite` module.
+The Lighthouse CI tooling additionally needs Node 22.19+, which the workflows pick up from
+`setup-node` with `node-version: "22"`.
 
 ---
 
@@ -35,9 +37,24 @@ Open <http://localhost:3000>.
 npm run typecheck   # TypeScript, no emit
 npm run build       # production build
 npm start           # serve the production build
+npm run perf:ci     # Lighthouse CI against a production build (needs Chrome)
 ```
 
 Copy `.env.example` to `.env.local` and fill in what you need (see [Environment variables](#environment-variables)).
+
+### CI
+
+Two GitHub Actions workflows run on pushes and PRs to `main`, plus a weekly schedule:
+
+- **Security** (`.github/workflows/security.yml`) — `npm audit --audit-level=high`, a
+  tracked-file secret check, typecheck/build, and CodeQL (`security-extended` queries).
+- **Performance** (`.github/workflows/performance.yml`) — builds the app and runs Lighthouse CI
+  on the home, menu and Red Velvet product pages, using the budgets and assertions in
+  `lighthouserc.json`. Reports are uploaded as a `lighthouse-report` artifact.
+
+No repository secrets are required. For extra protection, enable **secret scanning** and
+**push protection** in the repository's Security settings; GitHub then scans the full history,
+which the lightweight `git grep` check in CI cannot do.
 
 ---
 
@@ -217,6 +234,7 @@ These are real gaps, not cosmetic ones:
 ## Project structure
 
 ```
+AGENTS.md               engineering standards for contributors and AI agents
 app/                    routes, API handlers, metadata, sitemap/robots
   api/                  auth, checkout, Paystack webhook, contact
   product/[slug]/       static product detail pages
